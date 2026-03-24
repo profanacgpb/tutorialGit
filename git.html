@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Apostila - Instalação do Git</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 40px;
+        }
+
+        /* Estilos para impressão/PDF */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                padding: 20px;
+                max-width: 100%;
+            }
+
+            .btn-pdf {
+                display: none;
+            }
+
+            pre,
+            code {
+                background-color: #f4f4f4 !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            a {
+                text-decoration: none;
+                color: #000;
+            }
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #e67e22;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 5px solid #e67e22;
+            font-size: 22px;
+        }
+
+        h3 {
+            color: #34495e;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            margin: 15px 0;
+            border: 1px solid #ddd;
+        }
+
+        code {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #e67e22;
+        }
+
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #e67e22;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        ul,
+        ol {
+            margin: 15px 0 15px 30px;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        .checklist {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .checklist h3 {
+            margin-top: 0;
+        }
+
+        .checklist ul {
+            list-style-type: none;
+            margin-left: 0;
+        }
+
+        .checklist li:before {
+            content: "☐ ";
+            font-size: 1.2em;
+        }
+
+        .alert {
+            background-color: #fef9e6;
+            border-left: 5px solid #e67e22;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .alert strong {
+            color: #e67e22;
+        }
+
+        .btn-pdf {
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        .btn-pdf:hover {
+            background-color: #d35400;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <button class="btn-pdf" onclick="window.print();">📄 Salvar como PDF / Imprimir</button>
+
+        <h1>📦 Tutorial: Instalação do Git</h1>
+
+        <h2>Introdução</h2>
+        <p>Git é um sistema de controle de versão distribuído, essencial para o desenvolvimento de software moderno,
+            especialmente em ambientes ágeis. Este tutorial apresenta o passo a passo para instalar o Git nos três
+            principais sistemas operacionais: <strong>Windows</strong>, <strong>macOS</strong> e <strong>Linux</strong>.
+        </p>
+
+        <h2>O que é Git?</h2>
+        <p>Git permite:</p>
+        <ul>
+            <li>Rastrear alterações no código-fonte</li>
+            <li>Trabalhar em equipe de forma colaborativa</li>
+            <li>Manter o histórico completo do projeto</li>
+            <li>Criar ramificações (branches) para experimentações seguras</li>
+            <li>Integrar com plataformas como GitHub, GitLab e Bitbucket</li>
+        </ul>
+
+        <h2>1. Instalação no Windows</h2>
+        <h3>Método 1: Instalador Oficial</h3>
+        <p><strong>Passo 1:</strong> Acesse <a
+                href="https://git-scm.com/download/win">https://git-scm.com/download/win</a> – o download inicia
+            automaticamente.</p>
+        <p><strong>Passo 2:</strong> Execute o instalador e clique em "Executar".</p>
+        <p><strong>Passo 3:</strong> Configure as opções conforme a tabela abaixo:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Tela</th>
+                    <th>Opção Recomendada</th>
+                    <th>Explicação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>License</td>
+                    <td>Aceitar</td>
+                    <td>GNU General Public License</td>
+                </tr>
+                <tr>
+                    <td>Install Path</td>
+                    <td><code>C:\Program Files\Git</code></td>
+                    <td>Mantenha o padrão</td>
+                </tr>
+                <tr>
+                    <td>Components</td>
+                    <td>Manter padrão</td>
+                    <td>Inclui Git Bash, Git GUI e integração com Explorer</td>
+                </tr>
+                <tr>
+                    <td>Default Editor</td>
+                    <td>VSCode ou Nano</td>
+                    <td>Escolha o editor que você usa</td>
+                </tr>
+                <tr>
+                    <td>Initial Branch</td>
+                    <td><code>main</code></td>
+                    <td>Padrão atual do GitHub</td>
+                </tr>
+                <tr>
+                    <td>PATH Environment</td>
+                    <td><strong>"Git from the command line and also from 3rd-party software"</strong></td>
+                    <td>Permite usar Git no CMD e PowerShell</td>
+                </tr>
+                <tr>
+                    <td>HTTPS Transport</td>
+                    <td>"Use the OpenSSL library"</td>
+                    <td>Padrão recomendado</td>
+                </tr>
+                <tr>
+                    <td>Line Ending</td>
+                    <td><strong>"Checkout Windows-style, commit Unix-style"</strong></td>
+                    <td>Evita problemas com quebras de linha</td>
+                </tr>
+                <tr>
+                    <td>Terminal Emulator</td>
+                    <td>"Use MinTTY"</td>
+                    <td>Melhor experiência no Git Bash</td>
+                </tr>
+            </tbody>
+        </table>
+        <p><strong>Passo 4:</strong> Clique em "Install" e aguarde. Marque "Launch Git Bash" para testar.</p>
+        <p><strong>Passo 5:</strong> Verifique a instalação:</p>
+        <pre><code>git --version</code></pre>
+        <p>Resultado esperado: <code>git version 2.xx.x.windows.x</code></p>
+
+        <h3>Método 2: Via Winget (Terminal PowerShell)</h3>
+        <pre><code>winget install --id Git.Git -e --source winget</code></pre>
+
+        <h2>2. Instalação no macOS</h2>
+        <h3>Método 1: Xcode Command Line Tools (Recomendado)</h3>
+        <pre><code>xcode-select --install</code></pre>
+        <p>Clique em "Install" e aceite os termos. Verifique: <code>git --version</code></p>
+
+        <h3>Método 2: Homebrew</h3>
+        <pre><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+brew install git
+git --version</code></pre>
+
+        <h2>3. Instalação no Linux</h2>
+        <p><strong>Ubuntu / Debian:</strong></p>
+        <pre><code>sudo apt update && sudo apt install git -y</code></pre>
+        <p><strong>Fedora / RHEL / CentOS:</strong></p>
+        <pre><code>sudo dnf install git -y</code></pre>
+        <p><strong>Arch Linux:</strong></p>
+        <pre><code>sudo pacman -S git</code></pre>
+
+        <h2>4. Configuração Inicial (Obrigatória)</h2>
+        <pre><code>git config --global user.name "Seu Nome Completo"
+git config --global user.email "seu.email@exemplo.com"</code></pre>
+        <p><strong>Configurações adicionais recomendadas:</strong></p>
+        <pre><code>git config --global core.editor "code --wait"
+git config --global color.ui auto
+git config --global alias.st status
+git config --global alias.co checkout
+git config --global alias.br branch
+git config --global alias.ci commit
+git config --global alias.lg "log --oneline --graph --all"</code></pre>
+
+        <h2>5. Teste Completo da Instalação</h2>
+        <pre><code>mkdir teste-git && cd teste-git
+git init
+echo "# Meu Primeiro Repositório" > README.md
+git add README.md
+git commit -m "Commit inicial de teste"
+git log</code></pre>
+
+        <h2>6. Ferramentas Complementares (Opcional)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Ferramenta</th>
+                    <th>Plataforma</th>
+                    <th>Descrição</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>GitHub Desktop</td>
+                    <td>Win/Mac</td>
+                    <td>Simples e integrada ao GitHub</td>
+                </tr>
+                <tr>
+                    <td>Sourcetree</td>
+                    <td>Win/Mac</td>
+                    <td>Gratuita, interface completa</td>
+                </tr>
+                <tr>
+                    <td>GitKraken</td>
+                    <td>Win/Mac/Linux</td>
+                    <td>Interface moderna (freemium)</td>
+                </tr>
+                <tr>
+                    <td>VS Code</td>
+                    <td>Multiplataforma</td>
+                    <td>Suporte Git integrado nativo</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="checklist">
+            <h3>✅ Verificação Final (Checklist)</h3>
+            <ul>
+                <li><code>git --version</code> mostra a versão correta</li>
+                <li><code>git config --global user.name</code> retorna seu nome</li>
+                <li><code>git config --global user.email</code> retorna seu e-mail</li>
+                <li>É possível executar <code>git init</code> em um diretório vazio</li>
+                <li>É possível fazer <code>git commit</code> com sucesso</li>
+            </ul>
+        </div>
+
+        <div class="alert">
+            <strong>⚠️ Resolução de Problemas Comuns</strong><br>
+            <strong>Windows - 'git' não reconhecido:</strong> Reinicie o terminal ou adicione
+            <code>C:\Program Files\Git\bin</code> ao PATH.<br>
+            <strong>Linux - erro de permissão:</strong> Use <code>sudo</code> durante a instalação.<br>
+            <strong>Editor padrão não abre:</strong> <code>git config --global core.editor "code --wait"</code>
+        </div>
+
+        <h2>Conclusão</h2>
+        <p>O Git está instalado e configurado! Agora você pode criar repositórios locais, clonar projetos do GitHub,
+            trabalhar com branches e merges e colaborar em equipe com controle de versão.</p>
+        <p><strong>Próximos passos recomendados:</strong></p>
+        <ul>
+            <li>Criar uma conta no <a href="https://github.com">GitHub</a></li>
+            <li>Configurar autenticação SSH</li>
+            <li>Estudar comandos básicos: <code>clone</code>, <code>push</code>, <code>pull</code>, <code>branch</code>,
+                <code>merge</code>
+            </li>
+        </ul>
+
+        <footer>
+            <p>📘 Apostila - Instalação do Git | Disciplina: Gestão Ágil de Projetos</p>
+            <p>Material complementar para versionamento e colaboração em times ágeis</p>
+        </footer>
+    </div>
+
+    <script>
+        // Adiciona funcionalidade para garantir que a impressão capture corretamente
+        document.querySelectorAll('pre code').forEach((block) => {
+            if (block.innerHTML.trim() === '') {
+                block.innerHTML = block.parentElement.innerText.trim();
+            }
+        });
+    </script>
+</body>
+
+</html>
